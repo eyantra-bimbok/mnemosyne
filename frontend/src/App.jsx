@@ -81,17 +81,7 @@ function App() {
 
           <SplatViewer url="/my_room.splat" onLoad={handleSplatLoad} />
 
-          {/* Reference Point - If you see this red box, the scene is WORKING */}
 
-          <mesh position={[0, 0, 0]}>
-            <boxGeometry args={[0.5, 0.5, 0.5]} />
-
-            <meshStandardMaterial
-              color="red"
-              emissive="red"
-              emissiveIntensity={2}
-            />
-          </mesh>
 
           <AmbientParticles count={1000} />
 
@@ -157,11 +147,10 @@ function App() {
             <div className="grid grid-cols-2 gap-3">
               <button
                 onClick={() => setPlacementMode(!isPlacementMode)}
-                className={`py-3 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all ${
-                  isPlacementMode
+                className={`py-3 rounded-xl text-[10px] font-bold uppercase tracking-widest transition-all ${isPlacementMode
                     ? "bg-red-500 text-white ring-4 ring-red-500/20"
                     : "bg-white/10 text-white hover:bg-white/20"
-                }`}
+                  }`}
               >
                 {isPlacementMode ? "Cancel" : "Add Memory"}
               </button>
