@@ -70,40 +70,36 @@ function App() {
     <div className="relative w-full h-screen bg-black overflow-hidden font-sans">
       {/* 3D Scene - Patient View */}
       <Canvas className="w-full h-screen" onClick={handleCanvasClick}>
-                <Suspense fallback={null}>
-                  <PerspectiveCamera makeDefault position={[0, 1.6, 5]} />
-                  <OrbitControls
-                    makeDefault
-                    enabled={!isPlacementMode}
-                    target={[0, 1.6, 0]}
-                    maxPolarAngle={Math.PI / 1.8}
-                  />
-        
-                            <SplatViewer url="/my_room.splat" onLoad={handleSplatLoad} />
-        
-                  
-        
-                            {/* Reference Point - If you see this red box, the scene is WORKING */}
-        
-                            <mesh position={[0, 0, 0]}>
-        
-                              <boxGeometry args={[0.5, 0.5, 0.5]} />
-        
-                              <meshStandardMaterial color="red" emissive="red" emissiveIntensity={2} />
-        
-                            </mesh>
-        
-                  
-        
-                            <AmbientParticles count={1000} />
-        
-                  
-                  <MemoryManager viewer={viewer} />
-                  <BiometricEffects />
-        
-                  <ambientLight intensity={0.5} />
-                </Suspense>
-        
+        <Suspense fallback={null}>
+          <PerspectiveCamera makeDefault position={[0, 1.6, 5]} />
+          <OrbitControls
+            makeDefault
+            enabled={!isPlacementMode}
+            target={[0, 1.6, 0]}
+            maxPolarAngle={Math.PI / 1.8}
+          />
+
+          <SplatViewer url="/my_room.splat" onLoad={handleSplatLoad} />
+
+          {/* Reference Point - If you see this red box, the scene is WORKING */}
+
+          <mesh position={[0, 0, 0]}>
+            <boxGeometry args={[0.5, 0.5, 0.5]} />
+
+            <meshStandardMaterial
+              color="red"
+              emissive="red"
+              emissiveIntensity={2}
+            />
+          </mesh>
+
+          <AmbientParticles count={1000} />
+
+          <MemoryManager viewer={viewer} />
+          <BiometricEffects />
+
+          <ambientLight intensity={0.5} />
+        </Suspense>
       </Canvas>
 
       <Loader />
@@ -169,26 +165,25 @@ function App() {
               >
                 {isPlacementMode ? "Cancel" : "Add Memory"}
               </button>
-                            <button 
-                              onClick={() => setStressLevel(0)}
-                              className="py-3 rounded-xl text-[10px] font-bold uppercase tracking-widest bg-green-500/20 text-green-400 border border-green-500/30 hover:bg-green-500/30 transition-all"
-                            >
-                              Calm Patient
-                            </button>
-                          </div>
-                          <button 
-                            onClick={() => {
-                              if (viewer) {
-                                // Reset camera to default or try to find splat
-                                window.location.reload(); // Simple way to reset for now
-                              }
-                            }}
-                            className="w-full py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest bg-white/5 text-white/50 border border-white/10 hover:bg-white/10 transition-all"
-                          >
-                            Reset View
-                          </button>
-                        </div>
-              
+              <button
+                onClick={() => setStressLevel(0)}
+                className="py-3 rounded-xl text-[10px] font-bold uppercase tracking-widest bg-green-500/20 text-green-400 border border-green-500/30 hover:bg-green-500/30 transition-all"
+              >
+                Calm Patient
+              </button>
+            </div>
+            <button
+              onClick={() => {
+                if (viewer) {
+                  // Reset camera to default or try to find splat
+                  window.location.reload(); // Simple way to reset for now
+                }
+              }}
+              className="w-full py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest bg-white/5 text-white/50 border border-white/10 hover:bg-white/10 transition-all"
+            >
+              Reset View
+            </button>
+          </div>
         </div>
 
         {isPlacementMode && (
